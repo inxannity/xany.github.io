@@ -200,19 +200,19 @@ h1 em, h2 em { font-weight: 500; color: var(--accent); }
   margin-top: 0.8rem;
   text-shadow: 0 0 18px rgba(192, 107, 220, 0.3);
 }
-/* Profile image */
+/* Profile image - preserve the original transparent circle */
 .portfolio-image {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 50%;
   display: block;
+  width: 220px;
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
   margin: 30px auto;
-  box-shadow: 0 0 30px rgba(192, 107, 220, 0.3);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: none;
+  transition: transform 0.4s ease;
 }
 
 .portfolio-image:hover {
-  transform: translateY(-6px) scale(1.04);
-  box-shadow: 0 0 40px rgba(192, 107, 220, 0.5);
+  transform: translateY(-6px);
 }
