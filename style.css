@@ -191,3 +191,12 @@ h1 em, h2 em { font-weight: 500; color: var(--accent); }
   .work-card .artwork, .card-large .artwork, .work-card:nth-child(2) .artwork, .work-card:nth-child(5) .artwork { aspect-ratio: 1.18; }
   .work-meta { flex-direction: row; }.work-number { padding-top: 4px; }
 }
+/* Bigger, colorful portfolio subtitle */
+.role {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  color: #c06bdc;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-top: 0.8rem;
+  text-shadow: 0 0 18px rgba(192, 107, 220, 0.3);
+}
