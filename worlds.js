@@ -30,12 +30,32 @@ document.querySelectorAll(".feature").forEach((item) => item.addEventListener("c
   $("dialogYear").textContent = "3D project";
   $("dialogMedium").textContent = "";
   $("dialogDescription").textContent = item.dataset.description;
-  const img = item.querySelector("img");
+  const img = item.querySelector('img:not([src=""])');
   $("dialogArt").className = "dialog-art";
   $("dialogArt").style.background = img ? `center / contain no-repeat url("${img.src}")` : "";
+  const video = embedUrl(item.dataset.video);
+  if (video) {
+    const frame = document.createElement("iframe");
+    frame.src = video;
+    frame.title = item.dataset.title + " video";
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.style.cssText = "width:100%;height:100%;border:0";
+    $("dialogArt").style.background = "#000";
+    $("dialogArt").append(frame);
+  }
   $("workDialog").showModal();
 }));
-$("workDialog").addEventListener("close", () => { $("dialogArt").style.background = ""; });
+// turns a normal YouTube or Vimeo link into one that can play inside the page
+function embedUrl(link) {
+  if (!link) return "";
+  const yt = link.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (yt) return "https://www.youtube.com/embed/" + yt[1];
+  const vimeo = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
+  if (vimeo) return "https://player.vimeo.com/video/" + vimeo[1] + (vimeo[2] ? "?h=" + vimeo[2] : "");
+  return link;
+}
+$("workDialog").addEventListener("close", () => { $("dialogArt").style.background = ""; $("dialogArt").replaceChildren(); });
 
 const pages = [...document.querySelectorAll(".page")];
 let current = 0;
