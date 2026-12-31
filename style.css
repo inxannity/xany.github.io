@@ -216,11 +216,15 @@ h1 em, h2 em { font-weight: 500; color: var(--accent); }
 .portfolio-image:hover {
   transform: translateY(-6px);
 }
-/* Images inside the 3D project cards */
+/* 3D project card images */
+.feature .shot {
+  overflow: hidden;
+}
+
 .feature .shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: inherit;
+  object-position: center;
 }
