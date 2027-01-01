@@ -98,3 +98,9 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
 .spotlights .spotlight-shot{aspect-ratio:4/5}
 .spotlights .spotlight-shot img{object-fit:cover}
 @media(max-width:700px){.spotlights{max-width:none}}
+
+/* third frame wider, all the same height */
+@media(min-width:701px){
+  .spotlights{grid-template-columns:1fr 1fr 1.7fr}
+  .spotlights .spotlight-shot{aspect-ratio:auto;height:clamp(240px,32vw,480px)}
+}
