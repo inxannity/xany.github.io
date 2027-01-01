@@ -86,3 +86,9 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
 .spotlight-shot img[src=""]{display:none}
 .spotlight figcaption{padding-top:10px;color:#28505c;font:italic 500 1.15rem 'Playfair Display',Georgia,serif}
 .page .pic img{object-fit:contain}
+
+/* three small frames in a row */
+.spotlights{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:36px auto 0}
+.spotlights .spotlight{max-width:none;width:100%;margin:0;padding:10px 10px 8px;border-radius:26px}
+.spotlights .spotlight-shot{aspect-ratio:1;border-radius:18px}
+@media(max-width:700px){.spotlights{grid-template-columns:1fr;max-width:360px}}
