@@ -92,3 +92,9 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
 .spotlights .spotlight{max-width:none;width:100%;margin:0;padding:10px 10px 8px;border-radius:26px}
 .spotlights .spotlight-shot{aspect-ratio:1;border-radius:18px}
 @media(max-width:700px){.spotlights{grid-template-columns:1fr;max-width:360px}}
+
+/* bigger frames, pictures fill them */
+.spotlights{width:min(1440px,96vw);max-width:none;margin-left:calc(50% - min(720px,48vw))}
+.spotlights .spotlight-shot{aspect-ratio:4/5}
+.spotlights .spotlight-shot img{object-fit:cover}
+@media(max-width:700px){.spotlights{max-width:none}}
