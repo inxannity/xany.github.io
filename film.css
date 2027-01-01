@@ -101,7 +101,7 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
 
 /* third frame wider, all the same height */
 @media(min-width:501px){
-  .spotlights{grid-template-columns:1fr 1fr 1.45fr}
+  .spotlights{grid-template-columns:1fr 1fr 1.5fr}
   .spotlights .spotlight-shot{aspect-ratio:auto;height:clamp(240px,32vw,380px)}
 }
 
@@ -117,7 +117,3 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
   .page p{font-size:.9rem;line-height:1.4}
 }
 
-/* taller middle frames */
-@media(min-width:701px){
-  .spotlights .spotlight-shot{height:clamp(340px,46vw,680px)}
-}
