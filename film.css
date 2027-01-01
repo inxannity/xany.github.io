@@ -116,3 +116,8 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
   .page h3{font-size:1.8rem}
   .page p{font-size:.9rem;line-height:1.4}
 }
+
+/* taller middle frames */
+@media(min-width:701px){
+  .spotlights .spotlight-shot{height:clamp(340px,46vw,680px)}
+}
