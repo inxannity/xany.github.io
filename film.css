@@ -104,3 +104,15 @@ body[data-palette=deep] .home .showcase-title{color:#a9e3e0}
   .spotlights{grid-template-columns:1fr 1fr 1.5fr}
   .spotlights .spotlight-shot{aspect-ratio:auto;height:clamp(240px,32vw,380px)}
 }
+
+/* storybook: big picture, small text on the side */
+@media(min-width:701px){
+  .page{grid-template-columns:minmax(0,4fr) minmax(150px,1fr);gap:22px;padding:22px}
+  .page h3{font-size:clamp(1.5rem,2.2vw,2.1rem);margin-bottom:8px}
+  .page p{font-size:.95rem;line-height:1.5}
+}
+@media(max-width:700px){
+  .page{grid-template-rows:3fr auto}
+  .page h3{font-size:1.8rem}
+  .page p{font-size:.9rem;line-height:1.4}
+}
